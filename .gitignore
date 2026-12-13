@@ -1,0 +1,17 @@
+# ---- WorkBuddy internal data (do not commit) ----
+.workbuddy/
+
+# ---- Python cache ----
+__pycache__/
+*.pyc
+
+# ---- Temp validation / test files ----
+_*.js
+
+# ---- Rendering caches (PPT engine) ----
+GCC_Equity_Penetration_Technical_Deck/.cache/
+GCC_Equity_Penetration_Technical_Deck/.slidep/
+
+# ---- Unrelated projects living in the same workspace ----
+nexus_mf_model.py
+纳斯达克中频量化选股报告.html

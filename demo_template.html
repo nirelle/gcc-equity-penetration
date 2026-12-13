@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海湾六国上市企业 · 股权穿透与实控人识别 Demo</title>
+<style>
+:root{
+  --bg:#eef2f7; --card:#ffffff; --ink:#1a2744; --muted:#64748b; --line:#e2e8f0;
+  --accent:#1d4ed8; --accent2:#b8860b; --gov:#2563eb; --sf:#0e7490; --fam:#7c3aed;
+  --hold:#ea580c; --listed:#dc2626; --person:#9333ea; --public:#94a3b8;
+  --gold:#c9a227; --ok:#16a34a; --shadow:0 6px 22px rgba(30,58,95,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:14px}
+.header{background:linear-gradient(120deg,#122b4d 0%,#1d4ed8 60%,#2563eb 100%);color:#fff;padding:22px 30px 18px;box-shadow:var(--shadow)}
+.header h1{font-size:22px;font-weight:700;letter-spacing:.3px}
+.header .sub{font-size:12.5px;opacity:.85;margin-top:5px;max-width:1000px}
+.header .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:2px 10px;border-radius:20px;font-size:11px;margin-left:8px}
+.statbar{display:flex;flex-wrap:wrap;gap:0;background:#fff;border-bottom:1px solid var(--line)}
+.stat{flex:1;min-width:120px;text-align:center;padding:13px 8px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .num{font-size:23px;font-weight:800;color:var(--accent);line-height:1.1}
+.stat .lbl{font-size:11.5px;color:var(--muted);margin-top:3px}
+.layout{display:grid;grid-template-columns:288px 1fr;gap:16px;padding:16px;max-width:1600px;margin:0 auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.sidebar{padding:14px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 150px);position:sticky;top:14px}
+.side-title{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;display:flex;justify-content:space-between;align-items:center}
+.search{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:13px;outline:none;background:#f8fafc}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.co-list{overflow-y:auto;flex:1;border:1px solid var(--line);border-radius:8px;background:#fbfcfe}
+.co-group-h{position:sticky;top:0;background:#eaf0f8;color:var(--accent);font-size:11px;font-weight:700;padding:6px 10px;z-index:2;border-bottom:1px solid var(--line)}
+.co-item{padding:7px 10px;border-bottom:1px solid #f1f5f9;cursor:pointer;transition:.12s}
+.co-item:hover{background:#eef4ff}
+.co-item.active{background:linear-gradient(90deg,#dbeafe,#eff6ff);border-left:3px solid var(--accent)}
+.co-item .cn{font-size:12.5px;font-weight:600}
+.co-item .meta{font-size:10.5px;color:var(--muted);margin-top:1px;display:flex;justify-content:space-between}
+.rank-list{max-height:190px;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+.rank-item{display:flex;align-items:center;gap:7px;padding:6px 9px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:12px}
+.rank-item:hover{background:#eef4ff}
+.rank-item .bar{height:7px;border-radius:4px;background:var(--accent);flex:0 0 auto}
+.rank-item .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-item .ct{color:var(--muted);font-variant-numeric:tabular-nums}
+.content{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{padding:16px 18px}
+.card h3{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.co-name{font-size:20px;font-weight:800;color:var(--ink)}
+.co-en{font-size:12px;color:var(--muted);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:11px;padding:3px 9px;border-radius:20px;background:#eef2f7;color:#475569}
+.chip.b{background:#dbeafe;color:#1e40af}
+.ctrl-card{background:linear-gradient(135deg,#0f2c52,#1d4ed8);color:#fff}
+.ctrl-card h3{color:#bfdbfe}
+.ctrl-name{font-size:21px;font-weight:800;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ctrl-type-badge{font-size:10.5px;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.kv .k{font-size:10.5px;color:#bfdbfe}
+.kv .v{font-size:16px;font-weight:700}
+.kv .v small{font-size:11px;font-weight:400;opacity:.8}
+.graph-wrap{padding:12px 14px;position:relative}
+.graph-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:8px}
+.graph-head .t{font-weight:700;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:none;background:#fff;padding:6px 13px;font-size:12px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff}
+svg{display:block;width:100%;height:470px;background:radial-gradient(circle at 50% 40%,#fbfdff,#eef3fa);border-radius:8px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:11px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.flow{stroke:var(--gold);stroke-width:2.6;stroke-dasharray:7 5;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:0}
+.tabs button{border:none;background:#fff;padding:9px 16px;cursor:pointer;font-size:12.5px;color:var(--muted);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.tabbody{padding:14px 18px;min-height:150px;max-height:290px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #f1f5f9}
+th{color:var(--muted);font-weight:600;font-size:11px;position:sticky;top:0;background:#fff}
+td.pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);text-align:right}
+.pctbar{height:5px;background:#e8eef7;border-radius:3px;overflow:hidden;margin-top:3px}
+.pctbar i{display:block;height:100%;background:var(--accent)}
+.pathrow{padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:12px}
+.pathchain{color:#334155;line-height:1.9}
+.pathchain b{color:var(--ink);background:#f1f5f9;padding:2px 6px;border-radius:5px;font-weight:600}
+.pathchain .arw{color:#94a3b8;margin:0 3px}
+.pathpct{float:right;color:var(--gold);font-weight:800;font-size:13px}
+.rule{padding:8px 0;font-size:12.5px;color:#475569}
+.rule b{color:var(--ink)}
+.rule code{background:#f1f5f9;padding:1px 6px;border-radius:4px;color:var(--accent);font-size:11.5px}
+.tip{position:absolute;pointer-events:none;background:#122b4d;color:#fff;padding:7px 11px;border-radius:7px;font-size:11.5px;box-shadow:var(--shadow);opacity:0;transition:opacity .1s;z-index:9;max-width:230px}
+.nodelabel{font-size:10px;fill:#334155;pointer-events:none}
+.edgelabel{font-size:9px;fill:#b45309;font-weight:700;pointer-events:none}
+.node{cursor:pointer}
+.node circle{transition:.15s}
+.node:hover circle{filter:drop-shadow(0 0 4px rgba(201,162,39,.9))}
+.footnote{text-align:center;color:var(--muted);font-size:11px;padding:4px 16px 20px}
+.mini-hint{font-size:11px;color:var(--muted);margin-top:6px}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>海湾六国上市企业 · 股权穿透与实际控制人识别 <span class="tag">Graph Algorithm Demo</span></h1>
+  <div class="sub">把「持股与控制证据」建模为图谱边，对沙特 / 阿联酋 / 卡塔尔 / 科威特 / 巴林 / 阿曼 <b>54 家上市企业</b> 构建股权控制网络，应用一致行动人合并、控制权递归判定、多路径穿透连乘、实际控制人上溯与强连通分量等图算法，解出每家公司的<b>实际控制人</b>与穿透持股链。</div>
+</div>
+<div class="statbar" id="statbar"></div>
+
+<div class="layout">
+  <aside class="sidebar panel">
+    <div>
+      <div class="side-title"><span>选择上市企业</span><span id="coCount"></span></div>
+      <input class="search" id="search" placeholder="搜索公司名 / 代码 / 实控人…" style="margin-top:9px">
+    </div>
+    <div class="co-list" id="coList"></div>
+    <div>
+      <div class="side-title"><span>控制枢纽排行</span><span style="font-weight:400;text-transform:none">点击看控制版图</span></div>
+      <div class="rank-list" id="rankList" style="margin-top:8px"></div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="cards">
+      <div class="card panel" id="coCard"></div>
+      <div class="card panel ctrl-card" id="ctrlCard"></div>
+    </div>
+
+    <div class="graph-wrap panel">
+      <div class="graph-head">
+        <div class="t" id="graphTitle">控制权穿透网络</div>
+        <div class="seg">
+          <button id="btnCompany" class="on">单公司穿透</button>
+          <button id="btnGlobal">全局股权网络</button>
+        </div>
+      </div>
+      <svg id="svg" viewBox="0 0 900 470" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="tip" id="tip"></div>
+      <div class="legend" id="legend"></div>
+      <div class="mini-hint">节点从上到下按「实际控制人 → 控股平台 → 上市公司」层级排列；金色流动线为穿透控制链，线旁数字为持股比例；点击红色节点可切换公司。</div>
+    </div>
+
+    <div class="panel">
+      <div class="tabs">
+        <button class="on" data-tab="paths">穿透路径明细</button>
+        <button data-tab="holders">直接股东结构</button>
+        <button data-tab="rule">算法与控制权规则</button>
+      </div>
+      <div class="tabbody" id="tabbody"></div>
+    </div>
+  </main>
+</div>
+<div class="footnote">数据来源：各公司年报、交易所(Tadawul/ADX/DFM/QSE/Boursa Kuwait/Bahrain Bourse/MSX)披露、MarketScreener / Investing.com 等公开渠道 · 持股比例为公开披露口径，部分为估算(标注“约”) · 本 Demo 仅用于股权穿透算法演示，不构成投资建议</div>
+
+<script id="graphData" type="application/json">__DATA_JSON__</script>
+<script>
+const DATA = JSON.parse(document.getElementById('graphData').textContent);
+const NODES = {}; DATA.nodes.forEach(n=>NODES[n.id]=n);
+const INN={}, OUT={};
+DATA.edges.forEach(e=>{(INN[e.target]=INN[e.target]||[]).push(e);(OUT[e.source]=OUT[e.source]||[]).push(e);});
+const TYPE_COLOR={government:'#2563eb',sovereign_fund:'#0e7490',family:'#7c3aed',person:'#9333ea',holding:'#ea580c',listed:'#dc2626',public:'#94a3b8'};
+const TYPE_NAME={government:'政府',sovereign_fund:'主权基金',family:'家族',person:'自然人',holding:'控股平台',listed:'上市公司',public:'公众'};
+const CTYPE_NAME={absolute:'绝对控股',relative:'相对控股',concert:'一致行动人控股',widely:'股权分散'};
+
+let curId=null, mode='company', curRoot=null;
+
+/* ---------- 统计条 ---------- */
+(function(){
+  const s=DATA.stats;
+  const items=[
+    [s.nListed,'上市企业'],[s.nCountries,'海湾国家'],[s.nControllers,'实际控制人'],
+    [s.nEdges,'持股证据边'],[s.nCrossBorder,'跨境持股'],[s.nCycles,'交叉持股环']
+  ];
+  document.getElementById('statbar').innerHTML=items.map(x=>`<div class="stat"><div class="num">${x[0]}</div><div class="lbl">${x[1]}</div></div>`).join('');
+  document.getElementById('coCount').textContent=s.nListed+' 家';
+  document.getElementById('legend').innerHTML=Object.keys(TYPE_COLOR).map(k=>`<span><i style="background:${TYPE_COLOR[k]}"></i>${TYPE_NAME[k]}</span>`).join('')+'<span><i style="background:#c9a227"></i>穿透控制链</span>';
+})();
+
+/* ---------- 公司列表 ---------- */
+function buildList(filter=''){
+  const f=filter.trim().toLowerCase();
+  const groups={};
+  Object.values(DATA.analysis).forEach(a=>{
+    const hit=!f || a.label.toLowerCase().includes(f)||a.labelEn.toLowerCase().includes(f)||a.ticker.toLowerCase().includes(f)||a.controllerLabel.toLowerCase().includes(f);
+    if(hit){(groups[a.country]=groups[a.country]||[]).push(a);}
+  });
+  const order=['沙特','阿联酋','卡塔尔','科威特','巴林','阿曼'];
+  let html='';
+  order.forEach(c=>{ if(groups[c]){ html+=`<div class="co-group-h">${c} · ${groups[c].length}家</div>`;
+    groups[c].forEach(a=>{ html+=`<div class="co-item ${a.id===curId?'active':''}" data-id="${a.id}">
+      <div class="cn">${a.label}</div><div class="meta"><span>${a.ticker}</span><span>${esc(a.controllerLabel)}</span></div></div>`;});}});
+  document.getElementById('coList').innerHTML=html||'<div style="padding:16px;color:#94a3b8">无匹配结果</div>';
+  document.querySelectorAll('.co-item').forEach(el=>el.onclick=()=>selectCompany(el.dataset.id));
+}
+function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+/* ---------- 控制枢纽排行 ---------- */
+(function(){
+  const max=DATA.ranking[0].count;
+  document.getElementById('rankList').innerHTML=DATA.ranking.map(r=>{
+    const w=Math.round(r.count/max*88);
+    return `<div class="rank-item" data-root="${r.id}" title="${esc(r.label)} 控股 ${r.count} 家">
+      <i class="bar" style="width:${w}px;background:${TYPE_COLOR[r.type]||'#1d4ed8'}"></i>
+      <span class="nm">${esc(r.label)}</span><span class="ct">${r.count}</span></div>`;}).join('');
+  document.querySelectorAll('.rank-item').forEach(el=>el.onclick=()=>selectController(el.dataset.root));
+})();
+
+/* ---------- 信息卡 ---------- */
+function renderCards(a){
+  document.getElementById('coCard').innerHTML=`
+    <h3>标的公司</h3>
+    <div class="co-name">${a.label}</div><div class="co-en">${esc(a.labelEn)}</div>
+    <div class="chips">
+      <span class="chip b">${a.country}</span><span class="chip">${a.exchange}</span>
+      <span class="chip">${a.ticker}</span><span class="chip">${a.sector}</span>
+      ${a.crossBorder?'<span class="chip" style="background:#fef3c7;color:#92400e">跨境控制</span>':''}
+    </div>`;
+  const ct=CTYPE_NAME[a.controlType]||a.controlType;
+  document.getElementById('ctrlCard').innerHTML=`
+    <h3>算法解出的实际控制人</h3>
+    <div class="ctrl-name">${esc(a.controllerLabel)}<span class="ctrl-type-badge">实控类型 · ${TYPE_NAME[a.controllerType]||a.controllerType}</span></div>
+    <div class="kv">
+      <div><div class="k">控制权性质</div><div class="v" style="font-size:15px">${ct}</div></div>
+      <div><div class="k">直接控制比例</div><div class="v">${a.blockPct}<small>%</small></div></div>
+      <div><div class="k">穿透持股比例</div><div class="v" style="color:#fde68a">${a.lookthrough}<small>%</small></div></div>
+      <div><div class="k">上层实体 / 穿透路径</div><div class="v">${a.upstreamCount}<small> / ${a.paths.length} 条</small></div></div>
+    </div>`;
+}
+
+/* ---------- 子图提取 + 分层 ---------- */
+function collectSubgraph(targets){
+  const nodes=new Set(targets), edges=[];
+  const q=[...targets];
+  while(q.length){ const v=q.pop(); (INN[v]||[]).forEach(e=>{
+      edges.push(e); if(!nodes.has(e.source)){nodes.add(e.source);q.push(e.source);} });}
+  // 去重边
+  const seen=new Set(), es=[];
+  edges.forEach(e=>{const k=e.source+'>'+e.target+'>'+e.pct; if(!seen.has(k)){seen.add(k);es.push(e);}});
+  // 层级: node 到任一 target 的最长距离(沿 OUT 向下)
+  const memo={};
+  function lv(n){
+    if(targets.includes(n))return 0;
+    if(memo[n]!==undefined)return memo[n];
+    let mx=0;
+    (OUT[n]||[]).forEach(e=>{ if(nodes.has(e.target)) mx=Math.max(mx,lv(e.target)+1); });
+    return memo[n]=mx;
+  }
+  nodes.forEach(n=>lv(n));
+  return {nodes:[...nodes].map(id=>({id,level:memo[id]||0})),edges:es};
+}
+
+/* ---------- 力导向(分层锚定) ---------- */
+function forceLayout(sub){
+  const W=900,H=470, maxL=Math.max(...sub.nodes.map(n=>n.level),1);
+  const ns=sub.nodes.map(n=>({...n,x:120+Math.random()*(W-240),y:0,vx:0,vy:0}));
+  const map={}; ns.forEach(n=>map[n.id]=n);
+  const yOf=n=>50+(maxL-n.level)*(400/Math.max(maxL,1));
+  ns.forEach(n=>n.y=yOf(n));
+  for(let it=0;it<260;it++){
+    const t=1-it/260;
+    for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){
+      const a=ns[i],b=ns[j]; let dx=b.x-a.x,dy=(b.y-a.y)*0.25,d2=dx*dx+dy*dy+1;
+      const rep=2600/d2, d=Math.sqrt(d2); dx=dx/d*rep;dy=dy/d*rep;
+      a.vx-=dx;a.vy-=dy;b.vx+=dx;b.vy+=dy;
+    }
+    sub.edges.forEach(e=>{const a=map[e.source],b=map[e.target];if(!a||!b)return;
+      const dx=b.x-a.x,dy=(b.y-a.y),d=Math.sqrt(dx*dx+dy*dy)+1;
+      const f=(d-150)*0.012; const ux=dx/d*f,uy=dy/d*f;
+      a.vx+=ux;a.vy+=uy;b.vx-=ux;b.vy-=uy;});
+    ns.forEach(n=>{
+      n.vx+=(W/2-n.x)*0.0016;
+      n.vx*=0.82; n.vy*=0.82;
+      n.x+=n.vx*t; n.x=Math.max(60,Math.min(W-60,n.x));
+      n.y+= (yOf(n)-n.y)*0.25;
+    });
+  }
+  return {ns,map,maxL};
+}
+
+/* ---------- 渲染 SVG ---------- */
+function drawGraph(targets, highlightChain){
+  const sub=collectSubgraph(targets);
+  const {ns,map,maxL}=forceLayout(sub);
+  const chainSet=new Set();
+  if(highlightChain&&highlightChain.nodes){
+    for(let i=0;i<highlightChain.nodes.length-1;i++)chainSet.add(highlightChain.nodes[i]+'>'+highlightChain.nodes[i+1]);
+  }
+  let html='<defs>';
+  const mk=(id,color)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${color}"/></marker>`;
+  html+=mk('ah','#cbd5e1')+mk('ag','#c9a227')+'</defs>';
+  // 边
+  sub.edges.forEach(e=>{
+    const a=map[e.source],b=map[e.target]; if(!a||!b)return;
+    const hi=chainSet.has(e.source+'>'+e.target);
+    const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    html+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${hi?'#c9a227':'#cbd5e1'}" stroke-width="${hi?2.6:1.3}" ${hi?'class="flow" marker-end="url(#ag)"':'marker-end="url(#ah)"'} opacity="${hi?1:.8}"/>`;
+    html+=`<text class="edgelabel" x="${mx}" y="${my-3}" text-anchor="middle">${e.pct}%</text>`;
+  });
+  // 节点
+  ns.forEach(n=>{
+    const nd=NODES[n.id]; const isTarget=targets.includes(n.id);
+    const r=isTarget?19:(nd.type==='government'?16:(nd.type==='listed'?13:11));
+    const c=TYPE_COLOR[nd.type]||'#64748b';
+    html+=`<g class="node" data-id="${n.id}" transform="translate(${n.x},${n.y})">
+      <circle r="${r}" fill="${c}" stroke="${isTarget?'#c9a227':'#fff'}" stroke-width="${isTarget?3:2}"/>
+      <text class="nodelabel" y="${r+13}" text-anchor="middle">${esc(nd.label.length>11?nd.label.slice(0,10)+'…':nd.label)}</text></g>`;
+  });
+  const svg=document.getElementById('svg'); svg.innerHTML=html;
+  // 交互
+  const tip=document.getElementById('tip');
+  svg.querySelectorAll('.node').forEach(el=>{
+    const id=el.dataset.id, nd=NODES[id];
+    el.onmousemove=ev=>{
+      const r=svg.getBoundingClientRect();
+      tip.style.opacity=1; tip.style.left=(ev.clientX-r.left+12)+'px'; tip.style.top=(ev.clientY-r.top+10)+'px';
+      tip.innerHTML=`<b>${esc(nd.label)}</b><br>${esc(nd.labelEn||'')}<br><span style="opacity:.7">${TYPE_NAME[nd.type]} · ${nd.country}${nd.listed?' · '+nd.ticker:''}</span>`;
+    };
+    el.onmouseleave=()=>tip.style.opacity=0;
+    el.onclick=()=>{ if(nd.listed&&DATA.analysis[id]){mode='company';syncSeg();selectCompany(id);} };
+  });
+}
+
+/* ---------- Tab 内容 ---------- */
+function renderTab(a){
+  const el=document.getElementById('tabbody');
+  const cur=document.querySelector('.tabs button.on').dataset.tab;
+  if(cur==='paths'){
+    if(!a.paths.length){el.innerHTML='<div class="rule">未找到从实际控制人到该公司的持股路径。</div>';return;}
+    el.innerHTML=a.paths.map(p=>{
+      const chain=p.nodes.map((n,i)=>`<b>${esc(NODES[n]?NODES[n].label:n)}</b>`+(i<p.nodes.length-1?'<span class="arw">→</span>':'')).join('');
+      return `<div class="pathrow"><span class="pathpct">穿透 ${p.pct}%</span><div class="pathchain">${chain}</div>
+        <div style="font-size:10.5px;color:#94a3b8;margin-top:3px">逐层连乘：${p.hops.join('% × ')}%</div></div>`;}).join('');
+  }else if(cur==='holders'){
+    el.innerHTML=`<table><thead><tr><th>股东</th><th>类型</th><th>一致行动组</th><th style="text-align:right">持股比例</th></tr></thead><tbody>`+
+      a.direct.map(d=>`<tr><td>${esc(d.label)}${d.approx?' <span style="color:#b45309;font-size:10px">约</span>':''}</td>
+        <td>${TYPE_NAME[d.type]||d.type}</td><td>${d.concert?esc(d.concert):'—'}</td>
+        <td class="pct">${d.pct}%<div class="pctbar"><i style="width:${Math.min(100,d.pct)}%"></i></div></td></tr>`).join('')+'</tbody></table>';
+  }else{
+    el.innerHTML=`
+      <div class="rule"><b>① 图谱建模</b> — 节点为上市企业/控股平台/主权基金/政府/家族/公众；每条持股证据是一张有向边 <code>股东 → 被投企业</code>，边权为持股比例。</div>
+      <div class="rule"><b>② 一致行动人合并</b> — 将标注同一 <code>concert</code> 组的主体(如迪拜政府系 ICD + Dubai Holding)持股合并后再判控制。</div>
+      <div class="rule"><b>③ 控制权判定</b> — <code>&gt;50%</code> 判绝对控股；<code>≥15%</code> 且 ≥ 第二大×1.25 判相对控股；多主体合计≥20% 判一致行动人控股；否则视为股权分散。</div>
+      <div class="rule"><b>④ 实际控制人上溯</b> — 沿「最大控制块」递归向上追溯，直至根实体(政府 / 主权基金 / 家族 / 自然人)，带记忆化与环保护。</div>
+      <div class="rule"><b>⑤ 穿透持股</b> — DFS 枚举实控人到目标公司的所有简单路径，各路径边权<b>连乘</b>，多路径<b>求和</b>得到经济权益；连乘最大的路径作为控制链。</div>
+      <div class="rule"><b>⑥ 交叉持股检测</b> — Tarjan 强连通分量(SCC)识别互为持股的环； endow 本数据集 <code>${DATA.stats.nCycles}</code> 个环。</div>
+      <div class="rule" style="color:#94a3b8"><b>⑦ 控制枢纽</b> — 按每个实控人控股的上市公司数排序，反映控制权集中度(见左栏排行)。</div>`;
+  }
+}
+
+/* ---------- 交互入口 ---------- */
+function selectCompany(id){
+  curId=id; curRoot=null;
+  const a=DATA.analysis[id];
+  renderCards(a); buildList(document.getElementById('search').value);
+  document.getElementById('graphTitle').textContent=`控制权穿透网络 · ${a.label}`;
+  drawGraph([id],a.chain);
+  renderTab(a);
+}
+function selectController(root){
+  const r=DATA.ranking.find(x=>x.id===root); if(!r)return;
+  curRoot=root; curId=null; mode='company';
+  const list=r.companies;
+  document.getElementById('graphTitle').textContent=`控制版图 · ${r.label}（控股 ${r.count} 家）`;
+  // 用第一个公司的实控人链做高亮示意
+  drawGraph(list,DATA.analysis[list[0]].chain);
+  const nd=NODES[root];
+  document.getElementById('coCard').innerHTML=`<h3>控制枢纽</h3><div class="co-name">${esc(r.label)}</div><div class="co-en">${esc(nd.labelEn||'')}</div>
+    <div class="chips"><span class="chip b">${TYPE_NAME[r.type]}</span><span class="chip">${nd.country}</span><span class="chip b">控股 ${r.count} 家</span></div>
+    <div style="margin-top:12px;font-size:12px;color:#475569">旗下上市企业：${list.map(c=>DATA.analysis[c].label).join('、')}</div>`;
+  document.getElementById('ctrlCard').innerHTML=`<h3>说明</h3><div class="ctrl-name" style="font-size:16px">控制权高度集中<span class="ctrl-type-badge">实控类型 · ${TYPE_NAME[r.type]}</span></div>
+    <div style="margin-top:12px;font-size:12.5px;opacity:.9">该主体位于股权控制网络的顶层，是 ${r.count} 家上市企业的<b>最终实际控制人</b>。点击下方可切换单公司查看穿透链。</div>
+    <div class="chips" style="margin-top:14px">${list.slice(0,8).map(c=>`<span class="chip" style="background:rgba(255,255,255,.18);color:#fff;cursor:pointer" data-c="${c}">${DATA.analysis[c].label}</span>`).join('')}</div>`;
+  document.querySelectorAll('#ctrlCard [data-c]').forEach(el=>el.onclick=()=>selectCompany(el.dataset.c));
+  document.getElementById('tabbody').innerHTML=`<div class="rule"><b>旗下上市企业(${r.count})：</b></div><table><thead><tr><th>公司</th><th>国家</th><th>控制权</th><th style="text-align:right">穿透持股</th></tr></thead><tbody>`+
+    list.map(c=>{const a=DATA.analysis[c];return `<tr style="cursor:pointer" data-c="${c}"><td>${a.label}</td><td>${a.country}</td><td>${a.controlType}</td><td class="pct">${a.lookthrough}%</td></tr>`;}).join('')+'</tbody></table>';
+  document.querySelectorAll('#tabbody [data-c]').forEach(el=>el.onclick=()=>selectCompany(el.dataset.c));
+  buildList('');
+}
+function syncSeg(){document.getElementById('btnCompany').classList.toggle('on',mode==='company');document.getElementById('btnGlobal').classList.toggle('on',mode==='global');}
+
+document.getElementById('search').oninput=e=>buildList(e.target.value);
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  if(curId)renderTab(DATA.analysis[curId]);
+});
+document.getElementById('btnCompany').onclick=()=>{mode='company';syncSeg();selectCompany(curId||Object.keys(DATA.analysis)[0]);};
+document.getElementById('btnGlobal').onclick=()=>{
+  mode='global';syncSeg();
+  const all=Object.keys(DATA.analysis);
+  document.getElementById('graphTitle').textContent='全局股权控制网络 · 123 节点 / 190 边';
+  drawGraph(all,null);
+  document.getElementById('tabbody').innerHTML=`<div class="rule"><b>全局网络</b> 展示全部 ${DATA.stats.nNodes} 个节点、${DATA.stats.nEdges} 条持股边。颜色区分实体类型；点击任意红色上市公司节点可进入其单公司穿透视图。检测到 <code>${DATA.stats.nCycles}</code> 个强连通(交叉持股)环。</div>`;
+};
+
+/* ---------- 初始化 ---------- */
+buildList();
+selectCompany('yansab');
+</script>
+</body>
+</html>

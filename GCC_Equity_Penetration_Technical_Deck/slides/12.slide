@@ -1,0 +1,66 @@
+<Slide style={{ width: 1280, height: 720, background: '#F5F8FC', padding: 0, position: 'relative' }}>
+  <Box style={{ position: 'absolute', left: 72, top: 44, right: 72 }}>
+    <Text style={{ fontSize: 36, color: '#0B1A2E', fontWeight: 'bold' }}>From solved graph to interactive exploration</Text>
+    <Box style={{ width: 48, height: 3, background: '#F5B942', marginTop: 12 }} />
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 72, top: 148, width: 730, height: 470, background: '#0B1A2E', borderRadius: 12, overflow: 'hidden' }}>
+    <Box style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 176, background: '#12263f', padding: 14 }}>
+      <Text style={{ fontSize: 12, color: '#26C6DA', letterSpacing: 1, marginBottom: 10 }}>COMPANIES</Text>
+      <Box style={{ padding: '7px 9px', background: 'rgba(245,185,66,0.16)', borderRadius: 5, marginBottom: 6 }}>
+        <Text style={{ fontSize: 11, color: '#F5B942' }}>Yanbu Petrochem</Text>
+      </Box>
+      {['First Abu Dhabi Bank', 'Aldar Properties', 'Zain KSA', 'Ooredoo', 'Bank Muscat'].map((n, i) => (
+        <Box key={i} style={{ padding: '7px 9px', marginBottom: 6 }}>
+          <Text style={{ fontSize: 11, color: 'rgba(245,248,252,0.7)' }}>{n}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ position: 'absolute', left: 190, right: 16, top: 14 }}>
+      <Text style={{ fontSize: 13, color: '#F5F8FC', fontWeight: 600 }}>Ownership Penetration · Yansab</Text>
+    </Box>
+    <Box style={{ position: 'absolute', left: 190, right: 16, top: 44, bottom: 44 }}>
+      <svg width={524} height={380} viewBox='0 0 524 380'>
+        <line x1='262' y1='60' x2='150' y2='150' stroke='#F5B942' strokeWidth='2.4' />
+        <line x1='150' y1='170' x2='262' y2='250' stroke='#F5B942' strokeWidth='2.4' />
+        <line x1='262' y1='250' x2='262' y2='330' stroke='#F5B942' strokeWidth='2.4' />
+        <line x1='380' y1='150' x2='300' y2='250' stroke='#26C6DA' strokeWidth='1.2' opacity='0.5' />
+        <circle cx='262' cy='50' r='20' fill='#F5B942' />
+        <text x='262' y='50' fontSize='8' fill='#0B1A2E' textAnchor='middle' dominantBaseline='central'>STATE</text>
+        <circle cx='150' cy='160' r='16' fill='#26C6DA' />
+        <text x='150' y='160' fontSize='7' fill='#0B1A2E' textAnchor='middle' dominantBaseline='central'>ARAMCO</text>
+        <circle cx='262' cy='260' r='16' fill='#26C6DA' />
+        <text x='262' y='260' fontSize='7' fill='#0B1A2E' textAnchor='middle' dominantBaseline='central'>SABIC</text>
+        <circle cx='262' cy='340' r='20' fill='none' stroke='#F5B942' strokeWidth='2.6' />
+        <text x='262' y='340' fontSize='8' fill='#F5B942' textAnchor='middle' dominantBaseline='central'>TARGET</text>
+        <text x='196' y='104' fontSize='10' fill='#F5B942' fontFamily='monospace'>81%</text>
+        <text x='196' y='216' fontSize='10' fill='#F5B942' fontFamily='monospace'>51%</text>
+      </svg>
+    </Box>
+    <Box style={{ position: 'absolute', left: 190, right: 16, bottom: 10, flexDirection: 'row', gap: 16 }}>
+      {['Penetration paths', 'Direct shareholders', 'Algorithms & rules'].map((t, i) => (
+        <Text key={i} style={{ fontSize: 11, color: i === 0 ? '#F5B942' : 'rgba(245,248,252,0.5)', borderBottom: i === 0 ? '2px solid #F5B942' : 'none' }}>{t}</Text>
+      ))}
+    </Box>
+  </Box>
+
+  <Box style={{ position: 'absolute', right: 72, top: 148, width: 400, gap: 16 }}>
+    <Text style={{ fontSize: 16, color: '#4a5b6e', lineHeight: 1.6 }}>A self-contained HTML file — data embedded, no server, opens offline by double-click. The gold animated line is the control chain; percentages sit on the edges.</Text>
+    {[
+      ['Select a company', 'Instantly see its ultimate controller, look-through stake, and the full penetration chain.'],
+      ['Three detail tabs', 'Penetration paths, direct shareholders, and the algorithm / control rules behind the result.'],
+      ['Global network view', 'Country filters and hover labels solve the label-overlap problem in a dense graph.'],
+    ].map((x, i) => (
+      <Box key={i} style={{ padding: '15px 17px', background: '#FFFFFF', borderRadius: 8, borderLeft: '3px solid #26C6DA', boxShadow: '0 3px 12px rgba(11,26,46,0.05)' }}>
+        <Text style={{ fontSize: 16, color: '#0B1A2E', fontWeight: 600, marginBottom: 4 }}>{x[0]}</Text>
+        <Text style={{ fontSize: 13, color: '#5a6b7d', lineHeight: 1.45 }}>{x[1]}</Text>
+      </Box>
+    ))}
+    <Text style={{ fontSize: 14, color: '#b8860b', lineHeight: 1.5 }}>It turns an abstract algorithm into a decision tool.</Text>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 72, right: 72, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: 'rgba(11,26,46,0.45)', letterSpacing: 1 }}>GCC EQUITY PENETRATION · TECHNICAL METHOD</Text>
+    <Text style={{ fontSize: 13, color: 'rgba(11,26,46,0.45)', fontFamily: 'JetBrains Mono' }}>12 / 14</Text>
+  </Box>
+</Slide>

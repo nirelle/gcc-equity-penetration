@@ -1,0 +1,47 @@
+<Slide style={{ width: 1280, height: 720, background: '#F5F8FC', padding: 0, position: 'relative' }}>
+  <Box style={{ position: 'absolute', left: 72, top: 44, right: 72 }}>
+    <Text style={{ fontSize: 36, color: '#0B1A2E', fontWeight: 'bold' }}>Six markets, one evidence base</Text>
+    <Box style={{ width: 48, height: 3, background: '#F5B942', marginTop: 12 }} />
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 72, top: 150, width: 330 }}>
+    <Text style={{ fontSize: 96, color: '#F5B942', fontWeight: 'bold', fontFamily: 'JetBrains Mono', lineHeight: 1 }}>54</Text>
+    <Text style={{ fontSize: 22, color: '#0B1A2E', fontWeight: 600, marginTop: 4 }}>listed companies</Text>
+    <Text style={{ fontSize: 16, color: '#4a5b6e', lineHeight: 1.6, marginTop: 18 }}>across 6 GCC exchanges — a breadth that makes cross-border penetration genuinely non-trivial.</Text>
+    <Box style={{ marginTop: 26, padding: '16px 18px', background: '#0B1A2E', borderRadius: 10 }}>
+      <Text style={{ fontSize: 15, color: '#26C6DA', fontWeight: 600, marginBottom: 8 }}>Evidence sources</Text>
+      <Text style={{ fontSize: 13, color: 'rgba(245,248,252,0.78)', lineHeight: 1.65 }}>Annual reports · exchange disclosures (Tadawul, ADX, DFM, QSE, Boursa Kuwait, Bahrain Bourse, MSX) · MarketScreener / Investing.com public data.</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#8a97a5', lineHeight: 1.5, marginTop: 16 }}>Each disclosed shareholding is converted into one weighted edge, with provenance kept on the edge itself.</Text>
+  </Box>
+
+  <Box style={{ position: 'absolute', right: 72, top: 158, width: 700 }}>
+    <Chart
+      style={{ height: 420, width: 700 }}
+      chartType='barChart'
+      barDirection='bar'
+      title='Listed companies by market'
+      titleColor='#0B1A2E'
+      colors={['#26C6DA']}
+      background='#FFFFFF'
+      showLegend={false}
+      showDataLabels={true}
+      dataLabelColor='#0B1A2E'
+      axisColor='#5a6b7d'
+      data={[
+        ['Market', 'Companies'],
+        ['Saudi Arabia', 19],
+        ['UAE', 17],
+        ['Qatar', 6],
+        ['Kuwait', 5],
+        ['Oman', 4],
+        ['Bahrain', 3],
+      ]}
+    />
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 72, right: 72, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: 'rgba(11,26,46,0.45)', letterSpacing: 1 }}>GCC EQUITY PENETRATION · TECHNICAL METHOD</Text>
+    <Text style={{ fontSize: 13, color: 'rgba(11,26,46,0.45)', fontFamily: 'JetBrains Mono' }}>06 / 14</Text>
+  </Box>
+</Slide>

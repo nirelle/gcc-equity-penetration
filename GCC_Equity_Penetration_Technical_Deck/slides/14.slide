@@ -1,0 +1,39 @@
+<Slide style={{ width: 1280, height: 720, background: 'linear-gradient(135deg, #0B1A2E 0%, #12263f 100%)', padding: 0, position: 'relative', overflow: 'hidden' }}>
+  <Box style={{ position: 'absolute', right: 30, top: 80, width: 620, height: 560, opacity: 0.6 }}>
+    <svg width={620} height={560} viewBox='0 0 620 560'>
+      <line x1='60' y1='90' x2='300' y2='200' stroke='#26C6DA' strokeWidth='1' opacity='0.35' />
+      <line x1='120' y1='300' x2='300' y2='200' stroke='#26C6DA' strokeWidth='1.2' opacity='0.5' />
+      <line x1='90' y1='460' x2='300' y2='280' stroke='#26C6DA' strokeWidth='1' opacity='0.3' />
+      <line x1='300' y1='200' x2='470' y2='120' stroke='#26C6DA' strokeWidth='1' opacity='0.35' />
+      <line x1='300' y1='200' x2='480' y2='330' stroke='#26C6DA' strokeWidth='1.2' opacity='0.45' />
+      <line x1='300' y1='200' x2='410' y2='470' stroke='#F5B942' strokeWidth='2.6' />
+      <line x1='300' y1='280' x2='410' y2='470' stroke='#F5B942' strokeWidth='2.6' />
+      <circle cx='60' cy='90' r='9' fill='#26C6DA' opacity='0.5' />
+      <circle cx='120' cy='300' r='12' fill='#26C6DA' opacity='0.6' />
+      <circle cx='90' cy='460' r='8' fill='#26C6DA' opacity='0.4' />
+      <circle cx='470' cy='120' r='11' fill='#26C6DA' opacity='0.5' />
+      <circle cx='480' cy='330' r='13' fill='#26C6DA' opacity='0.55' />
+      <circle cx='300' cy='240' r='34' fill='none' stroke='#26C6DA' strokeWidth='1.4' opacity='0.7' />
+      <circle cx='410' cy='470' r='40' fill='#F5B942' />
+      <text x='410' y='466' fontSize='11' fill='#0B1A2E' fontWeight='bold' textAnchor='middle' dominantBaseline='central'>CONTROL</text>
+      <text x='410' y='482' fontSize='9' fill='#5a4300' textAnchor='middle' dominantBaseline='central'>RESOLVED</text>
+    </svg>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 92, top: 190, zIndex: 2, width: 660 }}>
+    <Text style={{ fontSize: 15, color: '#26C6DA', letterSpacing: 2.5, marginBottom: 24 }}>THE TAKEAWAY</Text>
+    <Text style={{ fontSize: 50, color: '#F5F8FC', fontWeight: 'bold', lineHeight: 1.2 }}>Evidence in,<br /><span style={{ color: '#F5B942' }}>controller out.</span></Text>
+    <Text style={{ fontSize: 19, color: 'rgba(245,248,252,0.75)', lineHeight: 1.65, marginTop: 28 }}>Turn scattered shareholding evidence into one computable control graph, and the ultimate controller becomes a graph query — reproducible, verifiable, and ready for real data.</Text>
+    <Box style={{ marginTop: 40, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 40, height: 3, background: '#F5B942' }} />
+      <Text style={{ fontSize: 15, color: 'rgba(245,248,252,0.6)' }}>EVIDENCE → EDGES → ALGORITHMS → CONTROLLER</Text>
+    </Box>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 92, bottom: 30 }}>
+    <Text style={{ fontSize: 13, color: 'rgba(245,248,252,0.42)', letterSpacing: 1 }}>GCC EQUITY PENETRATION · TECHNICAL METHOD</Text>
+  </Box>
+  <Box style={{ position: 'absolute', right: 76, bottom: 30 }}>
+    <Text style={{ fontSize: 13, color: 'rgba(245,248,252,0.42)', fontFamily: 'JetBrains Mono' }}>14 / 14</Text>
+  </Box>
+</Slide>

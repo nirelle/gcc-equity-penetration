@@ -1,0 +1,54 @@
+<Slide style={{ width: 1280, height: 720, background: '#F5F8FC', padding: 0, position: 'relative' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 330, background: '#0B1A2E' }} />
+  <Box style={{ position: 'absolute', left: 52, top: 60, width: 232 }}>
+    <Box style={{ width: 44, height: 4, background: '#F5B942', marginBottom: 22 }} />
+    <Text style={{ fontSize: 34, color: '#F5F8FC', fontWeight: 'bold', lineHeight: 1.25 }}>How a look-through stake is computed</Text>
+    <Text style={{ fontSize: 15, color: 'rgba(245,248,252,0.62)', lineHeight: 1.65, marginTop: 24 }}>Direct holdings are the visible tip. The real economic interest is the product of stakes along the chain — and it can flow through more than one chain at once.</Text>
+    <Text style={{ fontSize: 13, color: '#26C6DA', letterSpacing: 1.5, marginTop: 30 }}>THREE STEPS · ONE RULE</Text>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 372, right: 68, top: 60, height: 250, background: '#FFFFFF', border: '1px solid rgba(11,26,46,0.10)', borderRadius: 12, overflow: 'hidden' }}>
+    <svg width={840} height={250} viewBox='0 0 840 250'>
+      <defs>
+        <marker id='a10' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'>
+          <path d='M1 1L9 5L1 9' fill='none' stroke='#26C6DA' strokeWidth='1.6' />
+        </marker>
+      </defs>
+      <line x1='150' y1='90' x2='330' y2='90' stroke='#26C6DA' strokeWidth='1.8' markerEnd='url(#a10)' />
+      <line x1='470' y1='90' x2='650' y2='90' stroke='#26C6DA' strokeWidth='1.8' markerEnd='url(#a10)' />
+      <circle cx='90' cy='90' r='34' fill='#0B1A2E' />
+      <text x='90' y='90' fontSize='12' fill='#F5F8FC' textAnchor='middle' dominantBaseline='central'>State</text>
+      <circle cx='400' cy='90' r='34' fill='#26C6DA' />
+      <text x='400' y='90' fontSize='11' fill='#0B1A2E' textAnchor='middle' dominantBaseline='central'>Fund</text>
+      <circle cx='710' cy='90' r='34' fill='none' stroke='#F5B942' strokeWidth='2.6' />
+      <text x='710' y='90' fontSize='11' fill='#b8860b' fontWeight='bold' textAnchor='middle' dominantBaseline='central'>Target</text>
+      <text x='240' y='76' fontSize='15' fill='#b8860b' fontFamily='monospace' textAnchor='middle'>30%</text>
+      <text x='560' y='76' fontSize='15' fill='#b8860b' fontFamily='monospace' textAnchor='middle'>30%</text>
+      <rect x='180' y='160' width='480' height='62' rx='10' fill='#0B1A2E' />
+      <text x='420' y='196' fontSize='24' fill='#F5B942' fontFamily='monospace' fontWeight='bold' textAnchor='middle' dominantBaseline='central'>100% × 30% × 30% = 9%</text>
+    </svg>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 372, right: 68, top: 330, flexDirection: 'row', gap: 14 }}>
+    {[
+      ['1 · Enumerate', 'DFS over all simple paths from the top controller to the target, with a cycle guard.'],
+      ['2 · Multiply', 'Stake weights multiply along each path — each layer dilutes the one above it.'],
+      ['3 · Sum', 'Look-through = sum over all paths; the max-product path is the control chain.'],
+    ].map((x, i) => (
+      <Box key={i} style={{ flex: 1, padding: '16px 16px', background: '#FFFFFF', borderRadius: 10, border: '1px solid rgba(11,26,46,0.08)' }}>
+        <Text style={{ fontSize: 16, color: '#26C6DA', fontWeight: 600, marginBottom: 6 }}>{x[0]}</Text>
+        <Text style={{ fontSize: 13, color: '#5a6b7d', lineHeight: 1.5 }}>{x[1]}</Text>
+      </Box>
+    ))}
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 372, right: 68, top: 486, padding: '18px 22px', background: 'rgba(245,185,66,0.10)', borderLeft: '4px solid #F5B942', borderRadius: 8 }}>
+    <Text style={{ fontSize: 16, color: '#0B1A2E', fontWeight: 600, marginBottom: 5 }}>Control rule (applied after traversal)</Text>
+    <Text style={{ fontSize: 14, color: '#4a5b6e', lineHeight: 1.55 }}>&gt;50% = absolute control · else ≥15% and ≥1.25× the second-largest block = relative control · else concert-party aggregate · else widely held.</Text>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 372, right: 68, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: 'rgba(11,26,46,0.45)', letterSpacing: 1 }}>GCC EQUITY PENETRATION · TECHNICAL METHOD</Text>
+    <Text style={{ fontSize: 13, color: 'rgba(11,26,46,0.45)', fontFamily: 'JetBrains Mono' }}>10 / 14</Text>
+  </Box>
+</Slide>

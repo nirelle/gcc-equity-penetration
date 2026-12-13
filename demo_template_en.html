@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCC Listed Companies · Ownership Penetration &amp; Ultimate Controller Demo</title>
+<style>
+:root{
+  --bg:#eef2f7; --card:#ffffff; --ink:#1a2744; --muted:#64748b; --line:#e2e8f0;
+  --accent:#1d4ed8; --accent2:#b8860b; --gov:#2563eb; --sf:#0e7490; --fam:#7c3aed;
+  --hold:#ea580c; --listed:#dc2626; --person:#9333ea; --public:#94a3b8;
+  --gold:#c9a227; --ok:#16a34a; --shadow:0 6px 22px rgba(30,58,95,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:14px}
+.header{background:linear-gradient(120deg,#122b4d 0%,#1d4ed8 60%,#2563eb 100%);color:#fff;padding:22px 30px 18px;box-shadow:var(--shadow)}
+.header h1{font-size:22px;font-weight:700;letter-spacing:.3px}
+.header .sub{font-size:12.5px;opacity:.85;margin-top:5px;max-width:1050px}
+.header .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:2px 10px;border-radius:20px;font-size:11px;margin-left:8px}
+.statbar{display:flex;flex-wrap:wrap;gap:0;background:#fff;border-bottom:1px solid var(--line)}
+.stat{flex:1;min-width:120px;text-align:center;padding:13px 8px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .num{font-size:23px;font-weight:800;color:var(--accent);line-height:1.1}
+.stat .lbl{font-size:11.5px;color:var(--muted);margin-top:3px}
+.layout{display:grid;grid-template-columns:288px 1fr;gap:16px;padding:16px;max-width:1600px;margin:0 auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.sidebar{padding:14px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 150px);position:sticky;top:14px}
+.side-title{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;display:flex;justify-content:space-between;align-items:center}
+.search{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:13px;outline:none;background:#f8fafc}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.co-list{overflow-y:auto;flex:1;border:1px solid var(--line);border-radius:8px;background:#fbfcfe}
+.co-group-h{position:sticky;top:0;background:#eaf0f8;color:var(--accent);font-size:11px;font-weight:700;padding:6px 10px;z-index:2;border-bottom:1px solid var(--line)}
+.co-item{padding:7px 10px;border-bottom:1px solid #f1f5f9;cursor:pointer;transition:.12s}
+.co-item:hover{background:#eef4ff}
+.co-item.active{background:linear-gradient(90deg,#dbeafe,#eff6ff);border-left:3px solid var(--accent)}
+.co-item .cn{font-size:12.5px;font-weight:600}
+.co-item .meta{font-size:10.5px;color:var(--muted);margin-top:1px;display:flex;justify-content:space-between}
+.rank-list{max-height:190px;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+.rank-item{display:flex;align-items:center;gap:7px;padding:6px 9px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:12px}
+.rank-item:hover{background:#eef4ff}
+.rank-item .bar{height:7px;border-radius:4px;background:var(--accent);flex:0 0 auto}
+.rank-item .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-item .ct{color:var(--muted);font-variant-numeric:tabular-nums}
+.content{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{padding:16px 18px}
+.card h3{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.co-name{font-size:19px;font-weight:800;color:var(--ink)}
+.co-en{font-size:12px;color:var(--muted);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:11px;padding:3px 9px;border-radius:20px;background:#eef2f7;color:#475569}
+.chip.b{background:#dbeafe;color:#1e40af}
+.ctrl-card{background:linear-gradient(135deg,#0f2c52,#1d4ed8);color:#fff}
+.ctrl-card h3{color:#bfdbfe}
+.ctrl-name{font-size:20px;font-weight:800;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ctrl-type-badge{font-size:10.5px;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.kv .k{font-size:10.5px;color:#bfdbfe}
+.kv .v{font-size:16px;font-weight:700}
+.kv .v small{font-size:11px;font-weight:400;opacity:.8}
+.graph-wrap{padding:12px 14px;position:relative}
+.graph-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:8px}
+.graph-head .t{font-weight:700;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:none;background:#fff;padding:6px 13px;font-size:12px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff}
+svg{display:block;width:100%;height:560px;background:radial-gradient(circle at 50% 40%,#fbfdff,#eef3fa);border-radius:8px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:11px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.flow{stroke:var(--gold);stroke-width:2.6;stroke-dasharray:7 5;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.edgebg{fill:#ffffff;opacity:.92;stroke:#e2e8f0;stroke-width:.5}
+.selbar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;align-items:center}
+.selbar .lb{font-size:11px;color:var(--muted);margin-right:2px}
+.selbar button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 11px;font-size:11px;cursor:pointer;color:var(--muted);transition:.12s}
+.selbar button:hover{border-color:var(--accent)}
+.selbar button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.edgehit{stroke:transparent;stroke-width:14;cursor:help}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:0}
+.tabs button{border:none;background:#fff;padding:9px 16px;cursor:pointer;font-size:12.5px;color:var(--muted);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.tabbody{padding:14px 18px;min-height:150px;max-height:290px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #f1f5f9}
+th{color:var(--muted);font-weight:600;font-size:11px;position:sticky;top:0;background:#fff}
+td.pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);text-align:right}
+.pctbar{height:5px;background:#e8eef7;border-radius:3px;overflow:hidden;margin-top:3px}
+.pctbar i{display:block;height:100%;background:var(--accent)}
+.pathrow{padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:12px}
+.pathchain{color:#334155;line-height:1.9}
+.pathchain b{color:var(--ink);background:#f1f5f9;padding:2px 6px;border-radius:5px;font-weight:600}
+.pathchain .arw{color:#94a3b8;margin:0 3px}
+.pathpct{float:right;color:var(--gold);font-weight:800;font-size:13px}
+.rule{padding:8px 0;font-size:12.5px;color:#475569}
+.rule b{color:var(--ink)}
+.rule code{background:#f1f5f9;padding:1px 6px;border-radius:4px;color:var(--accent);font-size:11.5px}
+.tip{position:absolute;pointer-events:none;background:#122b4d;color:#fff;padding:7px 11px;border-radius:7px;font-size:11.5px;box-shadow:var(--shadow);opacity:0;transition:opacity .1s;z-index:9;max-width:250px}
+.nodelabel{font-size:10px;fill:#334155;pointer-events:none}
+.edgelabel{font-size:9px;fill:#b45309;font-weight:700;pointer-events:none}
+.node{cursor:pointer}
+.node circle{transition:.15s}
+.node:hover circle{filter:drop-shadow(0 0 4px rgba(201,162,39,.9))}
+.footnote{text-align:center;color:var(--muted);font-size:11px;padding:4px 16px 20px}
+.mini-hint{font-size:11px;color:var(--muted);margin-top:6px}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>GCC Listed Companies · Ownership Penetration &amp; Ultimate Controller <span class="tag">Graph Algorithm Demo</span></h1>
+  <div class="sub">Modeling <b>shareholding &amp; control evidence as graph edges</b> for <b>54 listed companies</b> across Saudi Arabia / UAE / Qatar / Kuwait / Bahrain / Oman. We apply concert-party aggregation, recursive control determination, multi-path look-through multiplication, ultimate-controller tracing and strongly-connected-component detection to solve each company's <b>ultimate controller</b> and penetration chain.</div>
+</div>
+<div class="statbar" id="statbar"></div>
+
+<div class="layout">
+  <aside class="sidebar panel">
+    <div>
+      <div class="side-title"><span>Select Listed Company</span><span id="coCount"></span></div>
+      <input class="search" id="search" placeholder="Search company / ticker / controller…" style="margin-top:9px">
+    </div>
+    <div class="co-list" id="coList"></div>
+    <div>
+      <div class="side-title"><span>Top Control Hubs</span><span style="font-weight:400;text-transform:none">click for empire</span></div>
+      <div class="rank-list" id="rankList" style="margin-top:8px"></div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="cards">
+      <div class="card panel" id="coCard"></div>
+      <div class="card panel ctrl-card" id="ctrlCard"></div>
+    </div>
+
+    <div class="graph-wrap panel">
+      <div class="graph-head">
+        <div class="t" id="graphTitle">Ownership Penetration Network</div>
+        <div class="seg">
+          <button id="btnCompany" class="on">Single Company</button>
+          <button id="btnGlobal">Global Network</button>
+        </div>
+      </div>
+      <div class="selbar" id="countryBar" style="display:none">
+        <span class="lb">Filter by country:</span>
+        <button data-country="all" class="on">All (54)</button>
+        <button data-country="Saudi Arabia">Saudi Arabia</button>
+        <button data-country="UAE">UAE</button>
+        <button data-country="Qatar">Qatar</button>
+        <button data-country="Kuwait">Kuwait</button>
+        <button data-country="Bahrain">Bahrain</button>
+        <button data-country="Oman">Oman</button>
+      </div>
+      <svg id="svg" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="tip" id="tip"></div>
+      <div class="legend" id="legend"></div>
+      <div class="mini-hint">Nodes are layered top-down: <b>Ultimate Controller → Holding Entity → Listed Company</b>. The gold line is the penetration control chain. <b>Hover an edge</b> to read its exact stake %. Click a red node to switch companies. In global view, filter by country to declutter.</div>
+    </div>
+
+    <div class="panel">
+      <div class="tabs">
+        <button class="on" data-tab="paths">Penetration Paths</button>
+        <button data-tab="holders">Direct Shareholders</button>
+        <button data-tab="rule">Algorithms &amp; Control Rules</button>
+      </div>
+      <div class="tabbody" id="tabbody"></div>
+    </div>
+  </main>
+</div>
+<div class="footnote">Sources: company annual reports, stock exchanges (Tadawul / ADX / DFM / QSE / Boursa Kuwait / Bahrain Bourse / MSX), MarketScreener / Investing.com and other public disclosures · Percentages follow public disclosure conventions (some are estimates, marked "approx.") · This demo is for ownership-penetration algorithm illustration only, not investment advice</div>
+
+<script id="graphData" type="application/json">__DATA_JSON__</script>
+<script>
+const DATA = JSON.parse(document.getElementById('graphData').textContent);
+const NODES = {}; DATA.nodes.forEach(n=>NODES[n.id]=n);
+const INN={}, OUT={};
+DATA.edges.forEach(e=>{(INN[e.target]=INN[e.target]||[]).push(e);(OUT[e.source]=OUT[e.source]||[]).push(e);});
+const TYPE_COLOR={government:'#2563eb',sovereign_fund:'#0e7490',family:'#7c3aed',person:'#9333ea',holding:'#ea580c',listed:'#dc2626',public:'#94a3b8'};
+const TYPE_NAME={government:'Government',sovereign_fund:'Sovereign Fund',family:'Family',person:'Individual',holding:'Holding Co.',listed:'Listed Co.',public:'Public'};
+const COUNTRY_ORDER=['Saudi Arabia','UAE','Qatar','Kuwait','Bahrain','Oman'];
+
+let curId=null, mode='company', curRoot=null;
+
+/* ---------- Stat bar ---------- */
+(function(){
+  const s=DATA.stats;
+  const items=[
+    [s.nListed,'Listed Companies'],[s.nCountries,'GCC Countries'],[s.nControllers,'Ultimate Controllers'],
+    [s.nEdges,'Ownership Edges'],[s.nCrossBorder,'Cross-border Stakes'],[s.nCycles,'Cross-holding Loops']
+  ];
+  document.getElementById('statbar').innerHTML=items.map(x=>`<div class="stat"><div class="num">${x[0]}</div><div class="lbl">${x[1]}</div></div>`).join('');
+  document.getElementById('coCount').textContent=s.nListed+' cos.';
+  document.getElementById('legend').innerHTML=Object.keys(TYPE_COLOR).map(k=>`<span><i style="background:${TYPE_COLOR[k]}"></i>${TYPE_NAME[k]}</span>`).join('')+'<span><i style="background:#c9a227"></i>Penetration Chain</span>';
+})();
+
+/* ---------- Company list ---------- */
+function buildList(filter=''){
+  const f=filter.trim().toLowerCase();
+  const groups={};
+  Object.values(DATA.analysis).forEach(a=>{
+    const hit=!f || a.labelEn.toLowerCase().includes(f)||a.ticker.toLowerCase().includes(f)||a.controllerLabelEn.toLowerCase().includes(f);
+    if(hit){(groups[a.countryEn]=groups[a.countryEn]||[]).push(a);}
+  });
+  let html='';
+  COUNTRY_ORDER.forEach(c=>{ if(groups[c]){ html+=`<div class="co-group-h">${c} · ${groups[c].length}</div>`;
+    groups[c].forEach(a=>{ html+=`<div class="co-item ${a.id===curId?'active':''}" data-id="${a.id}">
+      <div class="cn">${esc(a.labelEn)}</div><div class="meta"><span>${a.ticker}</span><span>${esc(a.controllerLabelEn.length>20?a.controllerLabelEn.slice(0,18)+'…':a.controllerLabelEn)}</span></div></div>`;});}});
+  document.getElementById('coList').innerHTML=html||'<div style="padding:16px;color:#94a3b8">No match</div>';
+  document.querySelectorAll('.co-item').forEach(el=>el.onclick=()=>selectCompany(el.dataset.id));
+}
+function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+/* ---------- Control hub ranking ---------- */
+(function(){
+  const max=DATA.ranking[0].count;
+  document.getElementById('rankList').innerHTML=DATA.ranking.map(r=>{
+    const w=Math.round(r.count/max*88);
+    return `<div class="rank-item" data-root="${r.id}" title="${esc(r.labelEn)} controls ${r.count} companies">
+      <i class="bar" style="width:${w}px;background:${TYPE_COLOR[r.type]||'#1d4ed8'}"></i>
+      <span class="nm">${esc(r.labelEn)}</span><span class="ct">${r.count}</span></div>`;}).join('');
+  document.querySelectorAll('.rank-item').forEach(el=>el.onclick=()=>selectController(el.dataset.root));
+})();
+
+/* ---------- Info cards ---------- */
+function renderCards(a){
+  document.getElementById('coCard').innerHTML=`
+    <h3>Target Company</h3>
+    <div class="co-name">${esc(a.labelEn)}</div><div class="co-en">${a.exchange} · ${a.sectorEn} · ${a.ticker}</div>
+    <div class="chips">
+      <span class="chip b">${a.countryEn}</span><span class="chip">${a.exchange}</span>
+      <span class="chip">${a.ticker}</span><span class="chip">${a.sectorEn}</span>
+      ${a.crossBorder?'<span class="chip" style="background:#fef3c7;color:#92400e">Cross-border</span>':''}
+    </div>`;
+  document.getElementById('ctrlCard').innerHTML=`
+    <h3>Ultimate Controller (solved)</h3>
+    <div class="ctrl-name">${esc(a.controllerLabelEn)}<span class="ctrl-type-badge">type · ${TYPE_NAME[a.controllerType]||a.controllerType}</span></div>
+    <div class="kv">
+      <div><div class="k">Control Nature</div><div class="v" style="font-size:14px">${a.controlTypeEn}</div></div>
+      <div><div class="k">Direct Control Stake</div><div class="v">${a.blockPct}<small>%</small></div></div>
+      <div><div class="k">Look-through Ownership</div><div class="v" style="color:#fde68a">${a.lookthrough}<small>%</small></div></div>
+      <div><div class="k">Upstream Entities / Paths</div><div class="v">${a.upstreamCount}<small> / ${a.paths.length}</small></div></div>
+    </div>`;
+}
+
+/* ---------- Subgraph extraction + layering ---------- */
+function collectSubgraph(targets){
+  const tset=new Set(targets);
+  const nodes=new Set(targets), edges=[];
+  const q=[...targets];
+  while(q.length){ const v=q.pop(); (INN[v]||[]).forEach(e=>{
+      edges.push(e); if(!nodes.has(e.source)){nodes.add(e.source);q.push(e.source);} });}
+  const seen=new Set(), es=[];
+  edges.forEach(e=>{const k=e.source+'>'+e.target+'>'+e.pct; if(!seen.has(k)){seen.add(k);es.push(e);}});
+  // Level: longest distance from a target going upstream (larger = higher up)
+  const memo={};
+  function lv(n){
+    if(tset.has(n))return 0;
+    if(memo[n]!==undefined)return memo[n];
+    let mx=0;
+    (OUT[n]||[]).forEach(e=>{ if(nodes.has(e.target)) mx=Math.max(mx,lv(e.target)+1); });
+    return memo[n]=mx;
+  }
+  nodes.forEach(n=>lv(n));
+  return {nodes:[...nodes].map(id=>({id,level:memo[id]||0})),edges:es,tset};
+}
+
+/* ---------- Layer-anchored layout with per-layer horizontal spacing ---------- */
+function forceLayout(sub, W, H){
+  const maxL=Math.max(...sub.nodes.map(n=>n.level),1);
+  const byLevel={};
+  sub.nodes.forEach(n=>{(byLevel[n.level]=byLevel[n.level]||[]).push(n);});
+  // Spread nodes evenly within each layer as the initial state
+  Object.keys(byLevel).forEach(L=>{
+    const arr=byLevel[L];
+    arr.sort((a,b)=>a.id.localeCompare(b.id));
+    arr.forEach((n,i)=>{ n.x = W*(i+1)/(arr.length+1); });
+  });
+  const ns=sub.nodes.map(n=>({...n,vx:0,vy:0}));
+  const map={}; ns.forEach(n=>map[n.id]=n);
+  const topPad=46, botPad=52;
+  const yOf=n=> topPad + (maxL-n.level)*((H-topPad-botPad)/Math.max(maxL,1));
+  ns.forEach(n=>n.y=yOf(n));
+  for(let it=0;it<300;it++){
+    const cool=1-it/300;
+    // Intra-layer repulsion: push apart only within the same y layer
+    Object.keys(byLevel).forEach(L=>{
+      const arr=byLevel[L];
+      for(let i=0;i<arr.length;i++)for(let j=i+1;j<arr.length;j++){
+        const a=map[arr[i].id],b=map[arr[j].id];
+        let dx=b.x-a.x; if(Math.abs(dx)<1)dx=(i%2?1:-1);
+        const minGap=Math.min(120, (W-80)/Math.max(arr.length,1));
+        const d=Math.abs(dx);
+        if(d<minGap){ const push=(minGap-d)*0.05; const s=dx>=0?1:-1; a.vx-=push*s; b.vx+=push*s; }
+      }
+    });
+    // Mild global repulsion (avoid exact overlaps)
+    for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){
+      const a=ns[i],b=ns[j]; let dx=b.x-a.x,dy=b.y-a.y;
+      const d2=dx*dx+dy*dy+1; if(d2>3600)continue;
+      const rep=900/d2, d=Math.sqrt(d2); dx=dx/d*rep;dy=dy/d*rep;
+      a.vx-=dx;a.vy-=dy;b.vx+=dx;b.vy+=dy;
+    }
+    // Edge springs: horizontal pull only (vertical position is layer-locked)
+    sub.edges.forEach(e=>{const a=map[e.source],b=map[e.target];if(!a||!b)return;
+      const dx=b.x-a.x, d=Math.abs(dx)+1;
+      const f=(d-130)*0.004; const ux=dx/d*f;
+      a.vx+=ux; b.vx-=ux;});
+    ns.forEach(n=>{
+      n.vx+=(W/2-n.x)*0.0012;
+      n.vx*=0.80; n.vy*=0.80;
+      n.x+=n.vx*cool; n.x=Math.max(52,Math.min(W-52,n.x));
+      n.y+=(yOf(n)-n.y)*0.3;
+    });
+  }
+  return {ns,map,maxL};
+}
+
+/* ---------- Render SVG ---------- */
+// labelMode: 'chain' = control chain only | 'all' = every edge | 'none' = hidden (hover only)
+function drawGraph(targets, highlightChain, opts){
+  opts=opts||{};
+  const W=900, H=560;
+  const labelMode=opts.labelMode||'chain';
+  const compact=!!opts.compact;
+  const sub=collectSubgraph(targets);
+  const {ns,map,maxL}=forceLayout(sub, W, H);
+  const chainSet=new Set();
+  if(highlightChain&&highlightChain.nodes){
+    for(let i=0;i<highlightChain.nodes.length-1;i++)chainSet.add(highlightChain.nodes[i]+'>'+highlightChain.nodes[i+1]);
+  }
+  let html='<defs>';
+  const mk=(id,color)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${color}"/></marker>`;
+  html+=mk('ah','#cbd5e1')+mk('ag','#c9a227')+'</defs>';
+  // Pre-collect label positions to apply simple overlap avoidance
+  const labelSpots=[];
+  sub.edges.forEach(e=>{
+    const a=map[e.source],b=map[e.target]; if(!a||!b)return;
+    const hi=chainSet.has(e.source+'>'+e.target);
+    const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    const showLabel = labelMode==='all' || (labelMode==='chain'&&hi);
+    html+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${hi?'#c9a227':'#cbd5e1'}" stroke-width="${hi?2.6:1.3}" ${hi?'class="flow" marker-end="url(#ag)"':'marker-end="url(#ah)"'} opacity="${hi?1:.7}"/>`;
+    // Transparent thick line for hover hit-testing
+    html+=`<line class="edgehit" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" data-s="${esc(NODES[e.source].labelEn||'')}" data-t="${esc(NODES[e.target].labelEn||'')}" data-p="${e.pct}" data-hi="${hi}"/>`;
+    if(showLabel) labelSpots.push({mx,my,txt:e.pct+'%',hi});
+  });
+  // Label avoidance: sort by y so labels in the same band offset horizontally
+  labelSpots.sort((p,q)=>p.my-q.my || p.mx-q.mx);
+  labelSpots.forEach(p=>{
+    const w=p.txt.length*6.4+8, h=15;
+    html+=`<rect class="edgebg" x="${p.mx-w/2}" y="${p.my-11}" width="${w}" height="${h}" rx="4"/>`;
+    html+=`<text class="edgelabel" x="${p.mx}" y="${p.my}" text-anchor="middle" style="${p.hi?'fill:#b45309;font-size:10px':'font-size:9px'}">${p.txt}</text>`;
+  });
+  ns.forEach(n=>{
+    const nd=NODES[n.id]; const isTarget=sub.tset.has(n.id);
+    const r=isTarget?(compact?11:18):(nd.type==='government'?15:(nd.type==='listed'?11:10));
+    const c=TYPE_COLOR[nd.type]||'#64748b';
+    const label=nd.labelEn||nd.label;
+    // In dense global view label only the top-level governments; everything else relies on hover / left list
+    const showLabel = !compact || nd.type==='government';
+    const short=label.length>(compact?10:14)?label.slice(0,(compact?9:13))+'…':label;
+    let g=`<g class="node" data-id="${n.id}" transform="translate(${n.x},${n.y})">
+      <circle r="${r}" fill="${c}" stroke="${isTarget?'#c9a227':'#fff'}" stroke-width="${isTarget?3:2}"/>`;
+    if(showLabel) g+=`<text class="nodelabel" y="${r+13}" text-anchor="middle" style="font-size:${compact?9:10}px">${esc(short)}</text>`;
+    g+='</g>';
+    html+=g;
+  });
+  const svg=document.getElementById('svg'); svg.innerHTML=html;
+  const tip=document.getElementById('tip');
+  function placeTip(ev){const r=svg.getBoundingClientRect();
+    tip.style.left=(ev.clientX-r.left+12)+'px'; tip.style.top=(ev.clientY-r.top+10)+'px';}
+  svg.querySelectorAll('.node').forEach(el=>{
+    const id=el.dataset.id, nd=NODES[id];
+    el.onmousemove=ev=>{ placeTip(ev); tip.style.opacity=1;
+      tip.innerHTML=`<b>${esc(nd.labelEn||'')}</b><br><span style="opacity:.7">${TYPE_NAME[nd.type]} · ${nd.countryEn}${nd.listed?' · '+nd.ticker:''}</span>`; };
+    el.onmouseleave=()=>tip.style.opacity=0;
+    el.onclick=()=>{ if(nd.listed&&DATA.analysis[id]){mode='company';syncSeg();selectCompany(id);} };
+  });
+  svg.querySelectorAll('.edgehit').forEach(el=>{
+    el.onmousemove=ev=>{ placeTip(ev); tip.style.opacity=1;
+      tip.innerHTML=`<b>${esc(el.dataset.s)}</b> → <b>${esc(el.dataset.t)}</b><br>Stake: <span style="color:#fde68a">${el.dataset.p}%</span>${el.dataset.hi==='true'?' · control chain':''}`; };
+    el.onmouseleave=()=>tip.style.opacity=0;
+  });
+}
+
+/* ---------- Tab content ---------- */
+function renderTab(a){
+  const el=document.getElementById('tabbody');
+  const cur=document.querySelector('.tabs button.on').dataset.tab;
+  if(cur==='paths'){
+    if(!a.paths.length){el.innerHTML='<div class="rule">No ownership path found from the ultimate controller.</div>';return;}
+    el.innerHTML=a.paths.map(p=>{
+      const chain=p.nodes.map((n,i)=>`<b>${esc(NODES[n]?(NODES[n].labelEn||NODES[n].label):n)}</b>`+(i<p.nodes.length-1?'<span class="arw">→</span>':'')).join('');
+      return `<div class="pathrow"><span class="pathpct">${p.pct}% look-through</span><div class="pathchain">${chain}</div>
+        <div style="font-size:10.5px;color:#94a3b8;margin-top:3px">Chain multiplication: ${p.hops.join('% × ')}%</div></div>`;}).join('');
+  }else if(cur==='holders'){
+    el.innerHTML=`<table><thead><tr><th>Shareholder</th><th>Type</th><th>Concert Group</th><th style="text-align:right">Stake</th></tr></thead><tbody>`+
+      a.direct.map(d=>`<tr><td>${esc(d.labelEn||d.label)}${d.approx?' <span style="color:#b45309;font-size:10px">~</span>':''}</td>
+        <td>${TYPE_NAME[d.type]||d.type}</td><td>${d.concertEn?esc(d.concertEn):'—'}</td>
+        <td class="pct">${d.pct}%<div class="pctbar"><i style="width:${Math.min(100,d.pct)}%"></i></div></td></tr>`).join('')+'</tbody></table>';
+  }else{
+    el.innerHTML=`
+      <div class="rule"><b>① Graph modeling</b> — Nodes are listed companies / holding vehicles / sovereign funds / governments / families / public float. Each shareholding evidence is a directed edge <code>shareholder → investee</code> weighted by stake %.</div>
+      <div class="rule"><b>② Concert-party aggregation</b> — Entities tagged with the same <code>concert</code> group (e.g. Dubai Government Bloc: ICD + Dubai Holding) are merged before control determination.</div>
+      <div class="rule"><b>③ Control determination</b> — <code>&gt;50%</code> = Absolute Control; <code>≥15%</code> and ≥ 1.25× the 2nd largest = Relative Control; ≥20% combined = Concert Party Control; otherwise widely held.</div>
+      <div class="rule"><b>④ Ultimate-controller tracing</b> — Recursively follow the largest control block up to a root entity (government / sovereign fund / family / individual), with memoization and cycle guard.</div>
+      <div class="rule"><b>⑤ Look-through ownership</b> — DFS enumerates all simple paths from the controller to the company; edge weights are <b>multiplied</b> along each path and <b>summed</b> across paths for economic interest; the max-product path is the control chain.</div>
+      <div class="rule"><b>⑥ Cross-holding detection</b> — Tarjan's strongly-connected components (SCC) identify mutual shareholding loops; this dataset contains <code>${DATA.stats.nCycles}</code> loop(s).</div>
+      <div class="rule" style="color:#94a3b8"><b>⑦ Control hubs</b> — Ranked by the number of listed companies each controller governs, reflecting control concentration (see left panel).</div>`;
+  }
+}
+
+/* ---------- Interaction ---------- */
+function selectCompany(id){
+  curId=id; curRoot=null;
+  document.getElementById('countryBar').style.display='none';
+  const a=DATA.analysis[id];
+  renderCards(a); buildList(document.getElementById('search').value);
+  document.getElementById('graphTitle').textContent=`Ownership Penetration · ${a.labelEn}`;
+  drawGraph([id],a.chain,{labelMode:'chain'});
+  renderTab(a);
+}
+function selectController(root){
+  const r=DATA.ranking.find(x=>x.id===root); if(!r)return;
+  curRoot=root; curId=null; mode='company';
+  document.getElementById('countryBar').style.display='none';
+  const list=r.companies;
+  document.getElementById('graphTitle').textContent=`Control Empire · ${r.labelEn} (${r.count} companies)`;
+  drawGraph(list,DATA.analysis[list[0]].chain,{labelMode:'chain'});
+  const nd=NODES[root];
+  document.getElementById('coCard').innerHTML=`<h3>Control Hub</h3><div class="co-name">${esc(r.labelEn)}</div><div class="co-en">${TYPE_NAME[r.type]} · ${nd.countryEn}</div>
+    <div class="chips"><span class="chip b">${TYPE_NAME[r.type]}</span><span class="chip">${nd.countryEn}</span><span class="chip b">${r.count} companies</span></div>
+    <div style="margin-top:12px;font-size:12px;color:#475569">Listed arms: ${list.map(c=>DATA.analysis[c].labelEn).join(', ')}</div>`;
+  document.getElementById('ctrlCard').innerHTML=`<h3>Overview</h3><div class="ctrl-name" style="font-size:16px">Highly concentrated control<span class="ctrl-type-badge">type · ${TYPE_NAME[r.type]}</span></div>
+    <div style="margin-top:12px;font-size:12.5px;opacity:.9">This entity sits at the top of the ownership network and is the <b>ultimate controller</b> of ${r.count} listed companies. Click a chip below to inspect each penetration chain.</div>
+    <div class="chips" style="margin-top:14px">${list.slice(0,9).map(c=>`<span class="chip" style="background:rgba(255,255,255,.18);color:#fff;cursor:pointer" data-c="${c}">${DATA.analysis[c].labelEn}</span>`).join('')}</div>`;
+  document.querySelectorAll('#ctrlCard [data-c]').forEach(el=>el.onclick=()=>selectCompany(el.dataset.c));
+  document.getElementById('tabbody').innerHTML=`<div class="rule"><b>Listed arms (${r.count}):</b></div><table><thead><tr><th>Company</th><th>Country</th><th>Control</th><th style="text-align:right">Look-through</th></tr></thead><tbody>`+
+    list.map(c=>{const a=DATA.analysis[c];return `<tr style="cursor:pointer" data-c="${c}"><td>${a.labelEn}</td><td>${a.countryEn}</td><td>${a.controlTypeEn}</td><td class="pct">${a.lookthrough}%</td></tr>`;}).join('')+'</tbody></table>';
+  document.querySelectorAll('#tabbody [data-c]').forEach(el=>el.onclick=()=>selectCompany(el.dataset.c));
+  buildList('');
+}
+function syncSeg(){document.getElementById('btnCompany').classList.toggle('on',mode==='company');document.getElementById('btnGlobal').classList.toggle('on',mode==='global');}
+
+document.getElementById('search').oninput=e=>buildList(e.target.value);
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  if(curId)renderTab(DATA.analysis[curId]);
+});
+document.getElementById('btnCompany').onclick=()=>{mode='company';syncSeg();selectCompany(curId||Object.keys(DATA.analysis)[0]);};
+
+function renderGlobal(country){
+  let ids=Object.keys(DATA.analysis);
+  if(country!=='all') ids=ids.filter(id=>DATA.analysis[id].countryEn===country);
+  const compact = ids.length>16;
+  document.getElementById('graphTitle').textContent =
+    (country==='all'?'Global Ownership Network':country+' Ownership Network')+
+    ` · ${ids.length} companies`;
+  drawGraph(ids,null,{labelMode: compact?'none':'all', compact:compact});
+  document.getElementById('tabbody').innerHTML=
+    `<div class="rule"><b>${country==='all'?'Global network':country+' network'}</b> · ${ids.length} listed companies shown. `+
+    (compact?'Too many nodes to label inline — <b>hover any edge</b> to read its stake %; click a red node for its full penetration view. Use the country filter above to narrow down.':'Shareholding % on the control chain is labeled inline; hover any other edge to read its stake.')+
+    ` <code>${DATA.stats.nCycles}</code> strongly-connected (cross-holding) loop(s) in the full dataset.</div>`;
+}
+document.getElementById('btnGlobal').onclick=()=>{
+  mode='global';syncSeg();curId=null;
+  document.getElementById('countryBar').style.display='flex';
+  renderGlobal('all');
+};
+document.querySelectorAll('#countryBar button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#countryBar button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  renderGlobal(b.dataset.country);
+});
+
+/* ---------- Init ---------- */
+buildList();
+selectCompany('yansab');
+</script>
+</body>
+</html>

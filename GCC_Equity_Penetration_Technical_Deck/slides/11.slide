@@ -1,0 +1,53 @@
+<Slide style={{ width: 1280, height: 720, background: 'linear-gradient(135deg, #0B1A2E 0%, #12263f 100%)', padding: 0, position: 'relative', overflow: 'hidden' }}>
+  <Box style={{ position: 'absolute', left: 72, top: 40, right: 72 }}>
+    <Text style={{ fontSize: 36, color: '#F5F8FC', fontWeight: 'bold' }}>What the graph actually solved</Text>
+    <Box style={{ width: 48, height: 3, background: '#F5B942', marginTop: 12 }} />
+    <Text style={{ fontSize: 16, color: 'rgba(245,248,252,0.62)', marginTop: 14 }}>Look-through ownership of four representative companies, traced to their ultimate controller.</Text>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 72, top: 168, width: 690, height: 430, background: 'rgba(245,248,252,0.05)', border: '1px solid rgba(245,248,252,0.12)', borderRadius: 12 }}>
+    <Chart
+      style={{ height: 430, width: 690 }}
+      chartType='barChart'
+      barDirection='bar'
+      title='Look-through stake by company (%)'
+      titleColor='#F5F8FC'
+      colors={['#F5B942']}
+      background='transparent'
+      showLegend={false}
+      showDataLabels={true}
+      dataLabelColor='#F5F8FC'
+      axisColor='rgba(245,248,252,0.65)'
+      data={[
+        ['Company', 'Look-through %'],
+        ['FAB', 55.6],
+        ['Aldar', 54.55],
+        ['Yansab', 34.8],
+        ['Zain KSA', 8.76],
+      ]}
+    />
+  </Box>
+
+  <Box style={{ position: 'absolute', right: 72, top: 168, width: 400, gap: 14 }}>
+    {[
+      ['Yansab → Saudi government', '34.8% via Aramco → SABIC → Yansab; a 4-hop chain resolved automatically.'],
+      ['FAB → Abu Dhabi government', '55.6% through Mubadala — absolute control confirmed.'],
+      ['Aldar → Abu Dhabi government', '54.55%, same sovereign hub as FAB.'],
+      ['Zain KSA → Omani royal court', '8.76% across a cross-border chain — the kind a name match would miss.'],
+    ].map((x, i) => (
+      <Box key={i} style={{ padding: '14px 16px', background: 'rgba(245,248,252,0.06)', borderLeft: '3px solid #26C6DA', borderRadius: 6 }}>
+        <Text style={{ fontSize: 15, color: '#F5F8FC', fontWeight: 600, marginBottom: 4 }}>{x[0]}</Text>
+        <Text style={{ fontSize: 13, color: 'rgba(245,248,252,0.68)', lineHeight: 1.45 }}>{x[1]}</Text>
+      </Box>
+    ))}
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 72, right: 72, top: 616, padding: '14px 20px', background: 'rgba(245,185,66,0.12)', border: '1px solid rgba(245,185,66,0.35)', borderRadius: 10 }}>
+    <Text style={{ fontSize: 15, color: '#F5F8FC', lineHeight: 1.5 }}><span style={{ color: '#F5B942', fontWeight: 600 }}>The pattern:</span> the top controllers are governments — Saudi Arabia 12 companies, Abu Dhabi 9, Qatar 7. Control is concentrated at sovereign level even when the listed float looks dispersed.</Text>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 72, right: 72, bottom: 18, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: 'rgba(245,248,252,0.42)', letterSpacing: 1 }}>GCC EQUITY PENETRATION · TECHNICAL METHOD</Text>
+    <Text style={{ fontSize: 13, color: 'rgba(245,248,252,0.42)', fontFamily: 'JetBrains Mono' }}>11 / 14</Text>
+  </Box>
+</Slide>

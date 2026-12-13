@@ -1,0 +1,60 @@
+<Slide style={{ width: 1280, height: 720, background: 'linear-gradient(135deg, #0B1A2E 0%, #12263f 100%)', padding: 0, position: 'relative', overflow: 'hidden' }}>
+  <Box style={{ position: 'absolute', top: -160, right: -60, width: 680, height: 680, borderRadius: '50%', background: 'radial-gradient(circle, rgba(38,198,218,0.10) 0%, rgba(38,198,218,0) 68%)' }} />
+  <Box style={{ position: 'absolute', bottom: -180, left: 300, width: 520, height: 520, borderRadius: '50%', background: 'radial-gradient(circle, rgba(245,185,66,0.07) 0%, rgba(245,185,66,0) 70%)' }} />
+
+  <Box style={{ position: 'absolute', top: 80, left: 76, right: 76, bottom: 72, flexDirection: 'row', alignItems: 'center' }}>
+    <Box style={{ width: 648, zIndex: 2 }}>
+      <Box style={{ width: 52, height: 4, background: '#F5B942', marginBottom: 26 }} />
+      <Text style={{ fontSize: 15, color: '#26C6DA', fontWeight: 500, letterSpacing: 2.5, marginBottom: 18 }}>TECHNICAL METHOD · EQUITY PENETRATION</Text>
+      <Text style={{ fontSize: 62, color: '#F5F8FC', fontWeight: 'bold', lineHeight: 1.12, marginBottom: 22 }}>From Ownership Evidence<br />to Ultimate Control</Text>
+      <Text style={{ fontSize: 21, color: 'rgba(245,248,252,0.72)', lineHeight: 1.55, marginBottom: 38 }}>A graph-algorithmic approach to equity penetration across 54 listed companies in the six GCC markets.</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        {['EVIDENCE', 'EDGES', 'ALGORITHMS', 'CONTROLLER'].map((w, i) => (
+          <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, padding: '9px 12px', border: '1px solid rgba(245,185,66,0.45)', borderRadius: 6, background: 'rgba(245,185,66,0.06)' }}>
+            <Text style={{ fontSize: 12, color: '#F5B942', fontFamily: 'JetBrains Mono', fontWeight: 500 }}>0{i + 1}</Text>
+            <Text style={{ fontSize: 12, color: '#F5F8FC', letterSpacing: 1 }}>{w}</Text>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+
+    <Box style={{ flex: 1, alignItems: 'center' }}>
+      <svg width={548} height={460} viewBox='0 0 548 460'>
+        <defs>
+          <marker id='garr' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+            <path d='M1 1L9 5L1 9' fill='none' stroke='#F5B942' strokeWidth='1.6' strokeLinecap='round' />
+          </marker>
+          <marker id='carr' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+            <path d='M1 1L9 5L1 9' fill='none' stroke='#26C6DA' strokeWidth='1.4' strokeLinecap='round' />
+          </marker>
+        </defs>
+        <line x1='274' y1='108' x2='176' y2='206' stroke='#F5B942' strokeWidth='2.4' markerEnd='url(#garr)' />
+        <line x1='278' y1='112' x2='382' y2='204' stroke='#26C6DA' strokeWidth='1.4' markerEnd='url(#carr)' opacity='0.75' />
+        <line x1='170' y1='232' x2='140' y2='330' stroke='#26C6DA' strokeWidth='1.4' markerEnd='url(#carr)' opacity='0.6' />
+        <line x1='186' y1='234' x2='264' y2='330' stroke='#F5B942' strokeWidth='2.4' markerEnd='url(#garr)' />
+        <line x1='390' y1='230' x2='288' y2='332' stroke='#F5B942' strokeWidth='2.4' markerEnd='url(#garr)' />
+        <line x1='398' y1='232' x2='438' y2='330' stroke='#26C6DA' strokeWidth='1.4' markerEnd='url(#carr)' opacity='0.6' />
+        <circle cx='276' cy='82' r='30' fill='#F5B942' />
+        <text x='276' y='82' fontSize='11' fill='#0B1A2E' fontWeight='bold' textAnchor='middle' dominantBaseline='central'>STATE</text>
+        <circle cx='172' cy='220' r='26' fill='#26C6DA' />
+        <text x='172' y='220' fontSize='10' fill='#0B1A2E' fontWeight='bold' textAnchor='middle' dominantBaseline='central'>FUND</text>
+        <circle cx='386' cy='218' r='26' fill='#26C6DA' opacity='0.85' />
+        <text x='386' y='218' fontSize='10' fill='#0B1A2E' fontWeight='bold' textAnchor='middle' dominantBaseline='central'>HOLDING</text>
+        <circle cx='132' cy='356' r='24' fill='none' stroke='#26C6DA' strokeWidth='1.6' />
+        <circle cx='276' cy='356' r='30' fill='none' stroke='#F5B942' strokeWidth='2.6' />
+        <circle cx='450' cy='354' r='24' fill='none' stroke='#26C6DA' strokeWidth='1.6' />
+        <text x='132' y='356' fontSize='9' fill='#F5F8FC' textAnchor='middle' dominantBaseline='central'>LISTED</text>
+        <text x='276' y='352' fontSize='10' fill='#F5B942' fontWeight='bold' textAnchor='middle' dominantBaseline='central'>TARGET</text>
+        <text x='276' y='368' fontSize='9' fill='#F5F8FC' opacity='0.7' textAnchor='middle'>CONTROL</text>
+        <text x='450' y='354' fontSize='9' fill='#F5F8FC' textAnchor='middle' dominantBaseline='central'>LISTED</text>
+        <text x='210' y='160' fontSize='12' fill='#F5B942' fontFamily='monospace' textAnchor='middle'>81%</text>
+        <text x='228' y='300' fontSize='12' fill='#F5B942' fontFamily='monospace' textAnchor='middle'>30%</text>
+      </svg>
+    </Box>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 76, right: 76, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: 'rgba(245,248,252,0.42)', letterSpacing: 1 }}>GCC EQUITY PENETRATION · TECHNICAL METHOD</Text>
+    <Text style={{ fontSize: 13, color: 'rgba(245,248,252,0.42)', fontFamily: 'JetBrains Mono' }}>01 / 14</Text>
+  </Box>
+</Slide>

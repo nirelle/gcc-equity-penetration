@@ -1,0 +1,35 @@
+<Slide style={{ width: 1280, height: 720, background: 'linear-gradient(135deg, #0B1A2E 0%, #12263f 100%)', padding: 0, position: 'relative', overflow: 'hidden' }}>
+  <Box style={{ position: 'absolute', right: 0, top: 40, width: 580, height: 620, opacity: 0.5 }}>
+    <svg width={580} height={620} viewBox='0 0 620 620'>
+      <line x1='310' y1='150' x2='180' y2='300' stroke='#26C6DA' strokeWidth='1.4' opacity='0.6' />
+      <line x1='310' y1='150' x2='440' y2='300' stroke='#26C6DA' strokeWidth='1.4' opacity='0.6' />
+      <line x1='180' y1='300' x2='310' y2='450' stroke='#F5B942' strokeWidth='2.2' />
+      <line x1='440' y1='300' x2='310' y2='450' stroke='#26C6DA' strokeWidth='1.4' opacity='0.5' />
+      <line x1='180' y1='300' x2='90' y2='470' stroke='#26C6DA' strokeWidth='1' opacity='0.35' />
+      <circle cx='310' cy='140' r='22' fill='#F5B942' />
+      <circle cx='180' cy='300' r='16' fill='#26C6DA' />
+      <circle cx='440' cy='300' r='16' fill='none' stroke='#26C6DA' strokeWidth='1.6' />
+      <circle cx='310' cy='455' r='26' fill='none' stroke='#F5B942' strokeWidth='2.4' />
+      <circle cx='90' cy='475' r='12' fill='#26C6DA' opacity='0.5' />
+      <circle cx='530' cy='210' r='9' fill='#26C6DA' opacity='0.4' />
+      <circle cx='520' cy='470' r='14' fill='none' stroke='#26C6DA' strokeWidth='1' opacity='0.4' />
+      <text x='310' y='140' fontSize='9' fill='#0B1A2E' fontWeight='bold' textAnchor='middle' dominantBaseline='central'>SRC</text>
+      <text x='180' y='300' fontSize='8' fill='#0B1A2E' textAnchor='middle' dominantBaseline='central'>EDGE</text>
+      <text x='310' y='455' fontSize='9' fill='#F5B942' textAnchor='middle' dominantBaseline='central'>GRAPH</text>
+    </svg>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 92, top: 250, zIndex: 2 }}>
+    <Text style={{ fontSize: 104, color: 'rgba(38,198,218,0.18)', fontWeight: 'bold', fontFamily: 'JetBrains Mono', lineHeight: 1 }}>01</Text>
+    <Box style={{ width: 56, height: 4, background: '#F5B942', marginTop: 10, marginBottom: 26 }} />
+    <Text style={{ fontSize: 60, color: '#F5F8FC', fontWeight: 'bold', lineHeight: 1.1 }}>Why &amp; What</Text>
+    <Text style={{ fontSize: 20, color: 'rgba(245,248,252,0.7)', lineHeight: 1.6, marginTop: 24, width: 560 }}>Defining the ownership-penetration problem — and the three questions a control graph must answer.</Text>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 92, bottom: 30 }}>
+    <Text style={{ fontSize: 13, color: 'rgba(245,248,252,0.42)', letterSpacing: 1 }}>GCC EQUITY PENETRATION · TECHNICAL METHOD</Text>
+  </Box>
+  <Box style={{ position: 'absolute', right: 76, bottom: 30 }}>
+    <Text style={{ fontSize: 13, color: 'rgba(245,248,252,0.42)', fontFamily: 'JetBrains Mono' }}>03 / 14</Text>
+  </Box>
+</Slide>
